@@ -865,6 +865,60 @@ const NewsEventsPage = ({ prismicData = null }) => {
         </motion.div>
       </motion.div>
 
+      {/* ── Featured Event Banner: TSPL Group UTSAV 2026 ── */}
+      <motion.section
+        className="mx-auto mt-12 sm:mt-16 max-w-7xl"
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: 'easeOut' }}
+      >
+        <Link
+          to="/utsav-2026"
+          className="group relative block overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#071a3e] via-[#0c2d6b] to-[#081b3b] p-6 sm:p-10 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+        >
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-orange-500/25 blur-3xl transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-20 left-10 h-64 w-64 rounded-full bg-[#006bb8]/30 blur-3xl" aria-hidden="true" />
+
+          <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl bg-white p-4 sm:p-6 shadow-2xl shadow-black/30 transition-transform duration-500 group-hover:scale-[1.02]">
+                <img
+                  src="/utsav-2026/utsav-2026-logo.png"
+                  alt="TSPL Group UTSAV 2026 — 16th Annual Awards Night & Cricket League"
+                  className="mx-auto h-auto w-full max-w-md object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 text-white">
+              <span className="inline-flex items-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/20 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-orange-200">
+                <Sparkles size={14} /> Upcoming Event • 29 Dec 2026
+              </span>
+              <h2 className="mt-4 text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+                TSPL Group <span className="text-orange-400">UTSAV 2026</span>
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                16th Annual Awards Night &amp; Cricket League featuring 4 thrilling matches and 8 competing teams at Silver Cricket Academy, Chikhali, Pimpri-Chinchwad.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold text-blue-100/90">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar size={15} className="text-orange-400" />
+                  Tuesday, December 29, 2026
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={15} className="text-orange-400" />
+                  Silver Cricket Academy, Chikhali
+                </span>
+              </div>
+              <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-950/30 transition-all group-hover:bg-orange-400">
+                View Event &amp; Fixtures <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              </div>
+            </div>
+          </div>
+        </Link>
+      </motion.section>
+
       {(loading || newsAndUpdatesItems.length > 0) && (
         <section className="mx-auto mt-14 max-w-7xl">
           <div className="mb-8 flex items-center justify-between gap-4">

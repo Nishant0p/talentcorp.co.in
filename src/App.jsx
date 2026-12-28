@@ -45,6 +45,7 @@ const BlogPost = lazy(() => import('./pages/blog/BlogPost'))
 const LeaderProfilePage = lazy(() => import('./pages/LeaderProfilePage'))
 const CalendarPage = lazy(() => import('./pages/CalendarPage'))
 const BirthdayCardPage = lazy(() => import('./pages/BirthdayCardPage'))
+const Utsav2026Page = lazy(() => import('./pages/Utsav2026Page'))
 
 
 const PRELOADER_DURATION_MS = 2800
@@ -183,6 +184,7 @@ function AnimatedRoutes({ isLoading }) {
           <Route key="yatra" path="/rojgaar-yatra" element={<YatraPage />} />
           <Route key="yatra-gallery-legacy" path="/yatra/gallery/:slug" element={<YatraGalleryPage />} />
           <Route key="yatra-legacy" path="/yatra" element={<YatraPage />} />
+          <Route key="utsav-2026" path="/utsav-2026" element={<Utsav2026Page />} />
           <Route key="medhavi-article" path="/news-events/medhavi-flexi-iti" element={<ArticlePage />} />
           <Route key="terms-and-conditions" path="/terms-and-conditions" element={<TermsPage />} />
           <Route key="terms" path="/terms" element={<TermsPage />} />
@@ -209,7 +211,10 @@ function App() {
 
 function AppContent() {
   const location = useLocation()
-  const skipMainPreloader = location.pathname === '/rojgaar-yatra' || location.pathname === '/yatra'
+  const skipMainPreloader =
+    location.pathname === '/rojgaar-yatra' ||
+    location.pathname === '/yatra' ||
+    location.pathname === '/utsav-2026'
   const [isLoading, setIsLoading] = useState(() => !skipMainPreloader)
 
   useEffect(() => {
