@@ -911,7 +911,7 @@ const NewsEventsPage = ({ prismicData = null }) => {
                   Silver Cricket Academy, Chikhali
                 </span>
               </div>
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-950/30 transition-all group-hover:bg-orange-400">
+              <div className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-950/30 transition-all group-hover:bg-orange-400 sm:inline-flex sm:w-auto">
                 View Event &amp; Fixtures <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </div>
             </div>
