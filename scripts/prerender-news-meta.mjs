@@ -127,6 +127,11 @@ async function main() {
         customHtml = customHtml.replace(/<meta property="og:image" content=".*?" \/>/i, ogImageTags.trim());
       }
 
+      // Replace canonical URL so Meta/WhatsApp scrapers don't follow homepage canonical
+      if (customHtml.includes('rel="canonical"')) {
+        customHtml = customHtml.replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${pageUrl}" />`);
+      }
+
       // Replace OG URL
       if (customHtml.includes('property="og:url"')) {
         customHtml = customHtml.replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${pageUrl}" />`);
