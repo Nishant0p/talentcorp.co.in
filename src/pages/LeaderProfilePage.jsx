@@ -232,6 +232,7 @@ His expertise in financial governance, cost management, and regulatory complianc
 		],
 		location: 'Pune, India'
 	},
+	/* Hidden:
 	'purushottam-gaikwad': {
 		name: 'Purushottam Gaikwad',
 		role: 'Assistant General Manager, Operations',
@@ -248,6 +249,7 @@ His strong operational expertise and problem-solving capabilities help maintain 
 		],
 		location: 'Pune, India'
 	},
+	*/
 	'shivanand-mane': {
 		name: 'Shivanand Mane',
 		role: 'Regional Head, Operations',

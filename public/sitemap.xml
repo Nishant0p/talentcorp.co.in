@@ -156,10 +156,12 @@
     <loc>https://tsplgroup.in/leader/lokesh-pardeshi</loc>
     <priority>0.7</priority>
   </url>
+  <!-- Hidden:
   <url>
     <loc>https://tsplgroup.in/leader/purushottam-gaikwad</loc>
     <priority>0.7</priority>
   </url>
+  -->
   <url>
     <loc>https://tsplgroup.in/leader/shivanand-mane</loc>
     <priority>0.7</priority>

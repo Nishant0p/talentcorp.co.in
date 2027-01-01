@@ -306,7 +306,7 @@ function DetailedProfileSection({ isMobile }) {
 						<div className="space-y-2 text-xs text-slate-300">
 							<p><strong className="text-white">Samruddhi Chavan</strong> — Overall Head &amp; Operations</p>
 							<p><strong className="text-white">Mubarak Shaikh</strong> — General Manager, Operations</p>
-							<p><strong className="text-white">Purushottam Gaikwad</strong> — Assistant General Manager, Operations</p>
+							{/* Hidden: <p><strong className="text-white">Purushottam Gaikwad</strong> — Assistant General Manager, Operations</p> */}
 						</div>
 					</div>
 					<div className="p-5 rounded-xl bg-white/5 border border-white/10">
@@ -1295,6 +1295,7 @@ function ManagementSection({ isMobile }) {
 			imageUrl: '/leaders/5 lokesh.jpg',
 			slug: 'lokesh-pardeshi'
 		},
+		/* Hidden:
 		{
 			id: '8',
 			name: 'Purushottam Gaikwad',
@@ -1302,6 +1303,7 @@ function ManagementSection({ isMobile }) {
 			imageUrl: '/leaders/7th Photo Purushottam Gaikwad (Assistant General Manager in Operation).jpeg',
 			slug: 'purushottam-gaikwad'
 		},
+		*/
 		{
 			id: '9',
 			name: 'Shivanand Mane',
@@ -1840,11 +1842,13 @@ export default function AboutPage() {
 								"name": "Mr. Shivanand Mane",
 								"jobTitle": "Regional Head, Operations"
 							},
+							/* Hidden:
 							{
 								"@type": "Person",
 								"name": "Purushottam Gaikwad",
 								"jobTitle": "Assistant General Manager, Operations"
 							},
+							*/
 							{
 								"@type": "Person",
 								"name": "Mr. Rahul Borkar",
