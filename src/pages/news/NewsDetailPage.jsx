@@ -7,6 +7,7 @@ import { extractMediaUrl, extractMediaVariants, fetchNews, parseMarkdown } from 
 import { useEffect, useState } from 'react';
 import localNews from '../../data/localNews';
 import useSEO from '../../hooks/useSEO';
+import SnowfallEffect from '../../components/SnowfallEffect';
 
 const stripHtml = (value) => {
   if (!value) return '';
@@ -33,6 +34,17 @@ const NewsDetailPage = () => {
     () => items.find((item) => String(item.documentId || item.id) === String(newsId)),
     [items, newsId]
   );
+
+  const isChristmasPost = useMemo(() => {
+    if (!newsItem) return false;
+    const idStr = String(newsItem.id || '');
+    const docIdStr = String(newsItem.documentId || '');
+    return (
+      idStr === '108' ||
+      docIdStr === 'e4mza3fuuno7p9dtggvfk3ry' ||
+      /christmas/i.test(newsItem.title || '')
+    );
+  }, [newsItem]);
 
   const imageUrl = useMemo(() => {
     if (!newsItem || !newsItem.image) return 'https://tsplgroup.in/tspl%20main%20logo.png';
@@ -128,6 +140,7 @@ const NewsDetailPage = () => {
 
   return (
     <div className="min-h-screen bg-white text-slate-800">
+      {isChristmasPost && <SnowfallEffect />}
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-6 py-28">
