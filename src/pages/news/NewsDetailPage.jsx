@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 import localNews from '../../data/localNews';
 import useSEO from '../../hooks/useSEO';
 import SnowfallEffect from '../../components/SnowfallEffect';
+import CelebrationConfetti from '../../components/CelebrationConfetti';
+import ChampionFireworks from '../../components/ChampionFireworks';
 
 const stripHtml = (value) => {
   if (!value) return '';
@@ -44,6 +46,40 @@ const NewsDetailPage = () => {
       docIdStr === 'e4mza3fuuno7p9dtggvfk3ry' ||
       /christmas/i.test(newsItem.title || '')
     );
+  }, [newsItem]);
+
+  const isUtsavCelebrationPost = useMemo(() => {
+    if (!newsItem) return false;
+    const idStr = String(newsItem.id || '');
+    const docIdStr = String(newsItem.documentId || '');
+    return (
+      idStr === '116' ||
+      idStr === '113' ||
+      docIdStr === 'kmcqeujkl5ahvcexak5u39ef' ||
+      docIdStr === 'jifax9bhjzsgukm8hj9y2vln'
+    );
+  }, [newsItem]);
+
+  const fireworksTheme = useMemo(() => {
+    if (!newsItem) return null;
+    const idStr = String(newsItem.id || '');
+    const docIdStr = String(newsItem.documentId || '');
+    const title = newsItem.title || '';
+    if (
+      idStr === '109' ||
+      docIdStr === 'qxrna0lvwd3atezhi2fld6fe' ||
+      /crowned champions/i.test(title)
+    ) {
+      return 'vidarbha';
+    }
+    if (
+      idStr === '111' ||
+      docIdStr === 'bxq4uuytt8mt1zm5cbhvcvbo' ||
+      /chennai kings.*runners-up/i.test(title)
+    ) {
+      return 'chennai';
+    }
+    return null;
   }, [newsItem]);
 
   const imageUrl = useMemo(() => {
@@ -141,6 +177,13 @@ const NewsDetailPage = () => {
   return (
     <div className="min-h-screen bg-white text-slate-800">
       {isChristmasPost && <SnowfallEffect />}
+      {isUtsavCelebrationPost && <CelebrationConfetti key={`confetti-${newsItem.documentId || newsItem.id}`} />}
+      {fireworksTheme && (
+        <ChampionFireworks
+          key={`fireworks-${fireworksTheme}-${newsItem.documentId || newsItem.id}`}
+          theme={fireworksTheme}
+        />
+      )}
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-6 py-28">
